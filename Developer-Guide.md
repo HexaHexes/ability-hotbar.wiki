@@ -53,9 +53,12 @@ public static void register(ResourceLocation id, String displayNameKey,
         ResourceLocation iconId, BiPredicate<ResourceLocation, AbilityDefinition> accepts)
 public static void register(ResourceLocation id, String displayNameKey, ItemStack icon,
         BiPredicate<ResourceLocation, AbilityDefinition> accepts)
+public static void register(ResourceLocation id, String displayNameKey,
+        ResourceLocation iconId, ItemStack icon,
+        BiPredicate<ResourceLocation, AbilityDefinition> accepts)
 ```
 
-Call at setup: a null id, a blank display name key or a null membership throws, a duplicate id throws, and a tab declaring both an icon and an item stack throws - pick one kind. The strip renders in registration order as **Icon/Item Stack + Text**; membership narrows the query alongside every other filter (the `menu.lastTab` preference, unknown ids falling back to All). A provider whose abilities are exclusive to its own hotbars registers nothing: no strip, pool unfiltered.
+Call at setup: a null id, a blank display name key or a null membership throws, a duplicate id throws. Both icon forms may ride together on the four-argument-with-both form: the stack is the draw preference and the sprite the fallback for stacks whose baked model renders nothing in any vanilla GUI context (skill books' study book empties every GUI render through its `applyTransform`) - when neither produces pixels the tab stays text-only, never a broken box. The strip renders in registration order as **Icon/Item Stack + Text**; membership narrows the query alongside every other filter (the `menu.lastTab` preference, unknown ids falling back to All). A provider whose abilities are exclusive to its own hotbars registers nothing: no strip, pool unfiltered.
 
 ## Query layer
 
