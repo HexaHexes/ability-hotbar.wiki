@@ -28,28 +28,25 @@ One collapsed row under the header:
 
 - **Search pill** - borderless, live, case-insensitive against the displayed
   ability names. Clearing it restores the list and resets the scroll.
-- **Category chip** - cycles through the distinct categories present, plus
-  *any*. The cycle is hierarchical: *any* -> category -> that category's
-  `type:` subcategories, so it reads *Category: Skill / Unique*. A provider
-  adopts `type:`-prefixed tags to subdivide its own categories; a pool
-  without them behaves as a plain category cycle.
-- **Tag chip** - cycles *any* -> each distinct tag present.
+- **Subcategory tabs** - immediately right of the search pill: *All*, then
+  one tab per `type:` subcategory that actually has entries **for the
+  currently selected tab** (for example *All / Common / Extra / Intrinsic /
+  Resistances / Unique* under a skills tab). Clicking a tab filters the list
+  to that subcategory; clicking *All* clears it. A provider adopts `type:`-prefixed tags to subdivide its categories; a tab whose pool has no
+  subtypes draws no strip at all.
 
-Every chip ends with a `>` to show it cycles on click. The chosen category,
-subcategory and tag persist across menu reopens and restarts; the bar's
-contents themselves stay server data. Preference keys are in
-[Config reference](Config-Reference).
+The chosen subcategory and the selected tab persist across menu reopens
+and restarts; the bar's contents themselves stay server data. Preference
+keys are in [Config reference](Config-Reference).
 
 ## The list
 
-Full-width rows, one per ability:
+Full-width rows, one per ability (rows are drawn at double the base
+height, so fewer fit at once - the wheel scrolls):
 
-- the ability **icon** (suppressed when *Show icons* is off),
+- the ability **icon** at double size (suppressed when *Show icons* is off),
 - the **name**,
-- the **cost** on the right - the ability's first declared resource cost,
-- a **value strip** between name and cost when the ability has live progress
-  to show: a short value plus a mini meter, drawn only when it fits, so long
-  names never collide with the cost.
+- the **cost** on the right - the ability's first declared resource cost.
 
 Hovering a row adds a highlight and an accent marker down its left edge. A
 cyan hairline underlines every row. Abilities the player has provably not
@@ -60,10 +57,13 @@ list says *No abilities match.*
 ## Inline hover metadata
 
 Hovering a row opens a panel **directly under that row** (flipped above for
-the last row) - no detail pane, no sidebar. Lines appear in this order:
-category, tags and cost; declared stats as `label: value`; live presentation
-fields, some with their own meter; a toggle line with an Enable/Disable
-button when the ability toggles; then the first line of the description.
+the last row) - no detail pane, no sidebar. The panel draws **last**, above
+the list and its chrome, so nothing can paint over it. Lines appear in this
+order: category, tags and cost; declared stats as `label: value`; live
+presentation fields, some with their own meter - including mastery/progress
+values, which live here and only here (the rows carry no inline value
+strip); a toggle line with an Enable/Disable button when the ability
+toggles; then the first line of the description.
 
 ## Tabs
 
@@ -79,9 +79,9 @@ All and the list stays unfiltered. Tab names resolve as described in
 
 - **Slot detail line** - `Slot 04: <name>` (or *(empty)*), with the
   **Clear slot** pill at the right end.
-- **Slot cells** - one chamfered cell per slot, numbered `01` upwards. A
-  cell with an assigned ability draws that ability's icon before its number
-  when the cell is wide enough and icons are on; otherwise it stays a
+- **Slot cells** - one chamfered cell per slot (double height, with a
+  double-size icon before its number when the cell is wide enough and icons
+  are on), numbered `01` upwards; otherwise it stays a
   number-only cell. Clicking a cell makes it the target slot; clicking a row
   assigns or replaces that slot.
 - **Hint line** bottom-left: *Click a slot to assign · Esc to close*.

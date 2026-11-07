@@ -38,9 +38,7 @@ never blanks the menu - filters that name nothing drop to "no filter".
 
 | Key | Default | Effect |
 |---|---|---|
-| `menu.lastCategory` | `` (empty) | The category filter the ability menu had selected when it was last closed; empty = no filter. |
-| `menu.lastTag` | `` (empty) | The tag filter last selected; empty = no filter. |
-| `menu.lastSubCategory` | `` (empty) | The `type:` subcategory filter last selected; empty = no filter. Only meaningful alongside a category. |
+| `menu.lastSubCategory` | `` (empty) | The subcategory tab the ability menu had selected when it was last closed; empty = *All*. |
 | `menu.lastTab` | `` (empty) | The menu tab last selected; empty = the All tab. An unknown or removed tab id falls back to All. |
 | `menu.style` | `` (empty) | The ability menu's visual style id; empty = the shipped built-in. A stale or malformed id falls back to the built-in, never a crash. |
 | `menu.barStyles` | `` (empty) | Per-bar hotbar texture styles as `barId=styleId;` pairs; empty = the vanilla default for every bar. A stale or malformed entry falls back to that bar's own textures. |
