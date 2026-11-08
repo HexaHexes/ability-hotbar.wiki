@@ -35,8 +35,11 @@ One collapsed row under the header:
   Common / Extra / Unique / Ultimate* comes from the declaration.
 
 The chosen subcategory and the selected tab persist across menu reopens
-and restarts; the bar's contents themselves stay server data. Preference
-keys are in [Config reference](Config-Reference).
+and restarts; the bar's contents themselves stay server data. The filter
+**belongs to the tab it was picked on**: each tab remembers its own
+subcategory for the session, switching tabs swaps to that tab's own
+choice (never a leaked one), and the saved pair only restores with its
+own tab. Preference keys are in [Config reference](Config-Reference).
 
 ## The list
 
@@ -62,8 +65,15 @@ the base height, so fewer fit at once - the wheel scrolls):
   a toggle or mode pill is present so state and buttons share the bottom
   line.
 
-Hovering a row adds a highlight and an accent marker down its left edge,
-and a row you have just clicked to assign takes the **dark shade of a
+Hovering a row adds a highlight and an accent marker down its left edge.
+Assigning works two ways: **press and release a row** to assign the
+selected slot (the old click), or **drag the row's icon onto a slot
+cell** - the dragged icon rides the cursor, every empty cell shows the
+vanilla selector as its drop mark, a filled cell under the drag shows it
+too, and the release assigns that exact cell (a release anywhere else
+cancels the drag). The behaviour is a client option (*Drag to assign*,
+default on; with it off the press assigns directly as before). A row
+you have just assigned takes the **dark shade of a
 selected slot cell** (marker kept) after the pointer leaves - the click's
 visual confirmation, and hovering never overrides a selection. A
 cyan hairline underlines every row. Abilities the player has provably not
@@ -74,19 +84,21 @@ list says *No abilities match.*
 ## Detail pane
 
 The **rightmost third** of the screen belongs to one ability: its name
-with an accent underline, the **Activation** requirement, the tags and
-cost line (categories no longer appear in tooltips, and subcategories read
-properly capitalised - *Unique*, not *type:unique*), declared stats as
-`label: value`, live presentation fields with their own meters -
-including mastery/progress values, which live here and only here - **every
-available mode of a multi-mode ability** (its name, plus the provider's
-description when it ships one under the mode key), and
-the ability's **full description**, wrapped; every line is clipped to the
-pane so nothing can overflow the area, and the description scrolls when
-it overflows the pane - **six lines per wheel notch** (fast) or
-**press and drag** inside the pane, holding the button down and moving
-the mouse, which scrolls the text under your grip at four pixels of
-drag per line. A description stored as a
+with an accent underline, then the info in **labelled subsections** -
+**Activation** (the declared type, plus the capitalised tags line -
+subcategories read properly, *Unique*, not *type:unique*), **Costs**
+(**every** declared cost, `amount resourceId` each), **Stats**
+(declared stats as `label: value`), **Status** (live presentation
+fields with their own meters - including mastery/progress values, which
+live here and only here), **Modes** (**every** available mode of a
+multi-mode ability, its name plus the provider's description when it
+ships one under the mode key), and **Description** (the ability's full
+text, wrapped). Sections without content do not draw. The whole stack
+below the name scrolls as one unit when it overflows - **16 lines per
+wheel notch by default** (configurable, `menu.descriptionScrollLines`)
+or **press and drag** inside the pane at four pixels of drag per line -
+and every line is clipped to the pane so nothing can overflow the area.
+A description stored as a
 translation key resolves through the provider's language files; a key
 with no translation shows no line at all rather than raw key text. (The
 toggle state and its Enable/Disable button live in the list row, not the
@@ -114,14 +126,19 @@ All and the list stays unfiltered. Tab names resolve as described in
   shares everything left of the chip cluster, so nine cells plus the bar
   chip, clear pill and nav buttons reach the right edge. At most **nine
   per row** - a bar with more slots (up to 18) **splits into two aligned
-  rows**. Each filled cell shows the **ability's icon and its name,
+  rows**. An **empty** cell draws the **vanilla hotbar selector texture**
+  as its drop mark with the **slot number centred inside it**; the
+  selector also overlays a **filled** cell while an ability is being
+  dragged onto it (the drop target reads as one thing). Each filled cell
+  shows the **ability's icon and its name,
   truncated to fit**, plus the ability's **current mode** when it declares
   modes (filled from the provider's live projection, so the cell reads
-  exactly what an activation would use); numbers appear on **empty**
-  slots only - a filled slot reads as its ability, not its index. The
+  exactly what an activation would use) - a filled slot reads as its
+  ability, never its index. The
   **selected** cell reads
   darker than the hover lift rather than brighter. Clicking a cell makes
-  it the target slot; clicking a row assigns or replaces that slot.
+  it the target slot; clicking or dragging a row assigns or replaces
+  slots.
 - **Bar selector chip** beside the slot strip: shows the bar being edited
   (for example *Hotbar 1*) and cycles to the next bar on click. The chip
   and the buttons below it step through one list of bars: the built-in
