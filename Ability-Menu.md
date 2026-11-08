@@ -83,9 +83,10 @@ available mode of a multi-mode ability** (its name, plus the provider's
 description when it ships one under the mode key), and
 the ability's **full description**, wrapped; every line is clipped to the
 pane so nothing can overflow the area, and the description scrolls when
-it overflows the pane - **three lines per wheel notch** (fast) or
+it overflows the pane - **six lines per wheel notch** (fast) or
 **press and drag** inside the pane, holding the button down and moving
-the mouse, which scrolls the text under your grip. A description stored as a
+the mouse, which scrolls the text under your grip at four pixels of
+drag per line. A description stored as a
 translation key resolves through the provider's language files; a key
 with no translation shows no line at all rather than raw key text. (The
 toggle state and its Enable/Disable button live in the list row, not the
@@ -114,8 +115,11 @@ All and the list stays unfiltered. Tab names resolve as described in
   chip, clear pill and nav buttons reach the right edge. At most **nine
   per row** - a bar with more slots (up to 18) **splits into two aligned
   rows**. Each filled cell shows the **ability's icon and its name,
-  truncated to fit**; numbers appear on **empty** slots only - a filled
-  slot reads as its ability, not its index. The **selected** cell reads
+  truncated to fit**, plus the ability's **current mode** when it declares
+  modes (filled from the provider's live projection, so the cell reads
+  exactly what an activation would use); numbers appear on **empty**
+  slots only - a filled slot reads as its ability, not its index. The
+  **selected** cell reads
   darker than the hover lift rather than brighter. Clicking a cell makes
   it the target slot; clicking a row assigns or replaces that slot.
 - **Bar selector chip** beside the slot strip: shows the bar being edited
