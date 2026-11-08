@@ -54,8 +54,9 @@ the base height, so fewer fit at once - the wheel scrolls):
   the ability without assigning it to a slot.
 
 Hovering a row adds a highlight and an accent marker down its left edge,
-and a row you have just clicked to assign **stays lit** with the same
-treatment after the pointer leaves - the click's visual confirmation. A
+and a row you have just clicked to assign takes the **dark shade of a
+selected slot cell** (marker kept) after the pointer leaves - the click's
+visual confirmation, and hovering never overrides a selection. A
 cyan hairline underlines every row. Abilities the player has provably not
 unlocked wear the unavailable tint and cannot be slotted; an unknown answer
 neither hides nor blocks - the menu never guesses. When nothing matches, the
@@ -68,8 +69,11 @@ with an accent underline, the **Activation** requirement, the tags and
 cost line (categories no longer appear in tooltips, and subcategories read
 properly capitalised - *Unique*, not *type:unique*), declared stats as
 `label: value`, live presentation fields with their own meters -
-including mastery/progress values, which live here and only here - and
-the ability's **full description**, wrapped; the wheel scrolls the
+including mastery/progress values, which live here and only here - **every
+available mode of a multi-mode ability** (its name, plus the provider's
+description when it ships one under the mode key), and
+the ability's **full description**, wrapped; every line is clipped to the
+pane so nothing can overflow the area, and the wheel scrolls the
 description when it overflows the pane. A description stored as a
 translation key resolves through the provider's language files; a key
 with no translation shows no line at all rather than raw key text. (The
