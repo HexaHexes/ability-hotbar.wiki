@@ -50,17 +50,41 @@ Tabs are **registered, not derived** - a provider declares them or declares none
 public static void register(ResourceLocation id, String displayNameKey,
         BiPredicate<ResourceLocation, AbilityDefinition> accepts)
 public static void register(ResourceLocation id, String displayNameKey,
+        BiPredicate<ResourceLocation, AbilityDefinition> accepts, TabContent content)
+public static void register(ResourceLocation id, String displayNameKey,
         ResourceLocation iconId, BiPredicate<ResourceLocation, AbilityDefinition> accepts)
 public static void register(ResourceLocation id, String displayNameKey, ItemStack icon,
         BiPredicate<ResourceLocation, AbilityDefinition> accepts)
 public static void register(ResourceLocation id, String displayNameKey,
         ResourceLocation iconId, ItemStack icon,
         BiPredicate<ResourceLocation, AbilityDefinition> accepts)
+public static void register(ResourceLocation id, String displayNameKey,
+        ResourceLocation iconId, ItemStack icon,
+        BiPredicate<ResourceLocation, AbilityDefinition> accepts, TabContent content)
+public static void register(ResourceLocation id, String displayNameKey,
+        ResourceLocation iconId, ItemStack icon,
+        BiPredicate<ResourceLocation, AbilityDefinition> accepts,
+        TabContent content, boolean informational)
+public static void registerCategoryTabs(List<CategoryTab> tabs)
 public static void subCategoryOrder(ResourceLocation tabId, List<String> orderedTags)
 public static List<String> subCategoryOrder(ResourceLocation tabId)
+
+// the live-content handler each mod registers for its own tabs
+interface TabContent { Collection<ResourceLocation> entries(@Nullable Player player); }
+
+// the generalised provider-family declaration
+record CategoryTab(ResourceLocation id, String displayNameKey,
+        ResourceLocation iconId, ItemStack icon, ResourceLocation category,
+        List<String> subCategoryOrder, TabContent content)
 ```
 
 Call at setup: a null id, a blank display name key or a null membership throws, a duplicate id throws. Both icon forms may ride together on the four-argument-with-both form: the stack is the draw preference and the sprite the fallback for stacks whose baked model renders nothing in any vanilla GUI context (skill books' study book empties every GUI render through its `applyTransform`) - when neither produces pixels the tab stays text-only, never a broken box. The strip renders in registration order as **Icon/Item Stack + Text**; membership narrows the query alongside every other filter (the `menu.lastTab` preference, unknown ids falling back to All). A provider whose abilities are exclusive to its own hotbars registers nothing: no strip, pool unfiltered.
+
+**Tab content rides a handler** (owner's directive): `TabContent.entries(player)` lets the registering mod name its tab's current entries per player - the screen resolves those ids against core's definitions (unknown ids drop, never invent), and visibility plus the tab's `accepts` still narrow on top. A null content means the classic global pool. The player is null only for unknown contexts, so a handler must answer with what it knows unconditionally.
+
+**Informational tabs never slot**: register with the final `informational` flag and every row becomes inert to press, drag, toggle and cycle - the pane still follows the hover, so the tab reads as pure information (the iss found-spells shape).
+
+**`registerCategoryTabs`** is the generalised family (tensura's Skills/Magic/Battlewill and iss' spells tabs abstracted): one `CategoryTab` per category carries the membership (`definition.category()` equality), optional sprite/stack icons, an optional `type:` strip order (recorded exactly like `subCategoryOrder`) and an optional content handler - any mod can register and expand the family. A tab id, name key or category missing throws.
 
 `subCategoryOrder(tabId, orderedTags)` declares the tab's subcategory-strip order next to its registration: listed `type:` tags draw first in the declared order, present-but-unlisted tags follow alphabetically, and a listed tag the pool never has is skipped (order slots may be reserved for categories expected later). Null id or list throws; one order per tab (last declaration wins); the declaration is dropped with the tab by `remove`. The ordered variant is `MenuQuery.subTypeTags(pool, declaredOrder)`.
 
