@@ -60,8 +60,9 @@ the base height, so fewer fit at once - the wheel scrolls):
   mode**: it shows the slot's current mode - the first declared (the
   default) until you cycle it - and one click cycles to the next mode, so a
   mode is set from the get-go without opening anything. The cycle is the
-  keybind's own server-validated request: the server resolves the slot and
-  echoes the result; the row shows server truth. Rows lift their name when
+  keybind's own server-validated request: the server resolves the slot
+  **on the bar the pill belongs to** (the keybind names the active bar)
+  and echoes the result; the row shows server truth. Rows lift their name when
   a toggle or mode pill is present so state and buttons share the bottom
   line.
 
