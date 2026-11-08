@@ -48,10 +48,19 @@ the base height, so fewer fit at once - the wheel scrolls):
 - the **name** - with the toggle state (**Enabled** / **Disabled**) under it
   for abilities that can be toggled,
 - the **cost** on the right - the ability's first declared resource cost,
-  shifted left of the button on toggleable rows,
+  on the name line (the pills below own the bottom line),
 - an **Enable / Disable** button at the row's **right end** for toggleable
   abilities (hover-highlighted like the other pills): pressing it toggles
-  the ability without assigning it to a slot.
+  the ability without assigning it to a slot,
+- a **mode pill** left of Enable/Disable (or at the row's right end when
+  there is no toggle) for a **slotted ability that declares more than one
+  mode**: it shows the slot's current mode - the first declared (the
+  default) until you cycle it - and one click cycles to the next mode, so a
+  mode is set from the get-go without opening anything. The cycle is the
+  keybind's own server-validated request: the server resolves the slot and
+  echoes the result; the row shows server truth. Rows lift their name when
+  a toggle or mode pill is present so state and buttons share the bottom
+  line.
 
 Hovering a row adds a highlight and an accent marker down its left edge,
 and a row you have just clicked to assign takes the **dark shade of a
@@ -73,8 +82,10 @@ including mastery/progress values, which live here and only here - **every
 available mode of a multi-mode ability** (its name, plus the provider's
 description when it ships one under the mode key), and
 the ability's **full description**, wrapped; every line is clipped to the
-pane so nothing can overflow the area, and the wheel scrolls the
-description when it overflows the pane. A description stored as a
+pane so nothing can overflow the area, and the description scrolls when
+it overflows the pane - **three lines per wheel notch** (fast) or
+**press and drag** inside the pane, holding the button down and moving
+the mouse, which scrolls the text under your grip. A description stored as a
 translation key resolves through the provider's language files; a key
 with no translation shows no line at all rather than raw key text. (The
 toggle state and its Enable/Disable button live in the list row, not the
