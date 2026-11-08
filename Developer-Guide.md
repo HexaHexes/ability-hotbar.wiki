@@ -56,9 +56,13 @@ public static void register(ResourceLocation id, String displayNameKey, ItemStac
 public static void register(ResourceLocation id, String displayNameKey,
         ResourceLocation iconId, ItemStack icon,
         BiPredicate<ResourceLocation, AbilityDefinition> accepts)
+public static void subCategoryOrder(ResourceLocation tabId, List<String> orderedTags)
+public static List<String> subCategoryOrder(ResourceLocation tabId)
 ```
 
 Call at setup: a null id, a blank display name key or a null membership throws, a duplicate id throws. Both icon forms may ride together on the four-argument-with-both form: the stack is the draw preference and the sprite the fallback for stacks whose baked model renders nothing in any vanilla GUI context (skill books' study book empties every GUI render through its `applyTransform`) - when neither produces pixels the tab stays text-only, never a broken box. The strip renders in registration order as **Icon/Item Stack + Text**; membership narrows the query alongside every other filter (the `menu.lastTab` preference, unknown ids falling back to All). A provider whose abilities are exclusive to its own hotbars registers nothing: no strip, pool unfiltered.
+
+`subCategoryOrder(tabId, orderedTags)` declares the tab's subcategory-strip order next to its registration: listed `type:` tags draw first in the declared order, present-but-unlisted tags follow alphabetically, and a listed tag the pool never has is skipped (order slots may be reserved for categories expected later). Null id or list throws; one order per tab (last declaration wins); the declaration is dropped with the tab by `remove`. The ordered variant is `MenuQuery.subTypeTags(pool, declaredOrder)`.
 
 ## Query layer
 

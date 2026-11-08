@@ -28,7 +28,11 @@ One collapsed row under the header:
   currently selected tab** (for example *All / Common / Extra / Intrinsic /
   Resistances / Unique* under a skills tab). Clicking a tab filters the list
   to that subcategory; clicking *All* clears it. A provider adopts `type:`-prefixed tags to subdivide its categories; a tab whose pool has no
-  subtypes draws no strip at all.
+  subtypes draws no strip at all. A provider may also declare the strip's
+  **order**: its listed tags draw first in that order, undeclared tags
+  follow alphabetically, and a declared category the pool never has simply
+  never draws - so a progression order like *All / Resistance / Intrinsic /
+  Common / Extra / Unique / Ultimate* comes from the declaration.
 
 The chosen subcategory and the selected tab persist across menu reopens
 and restarts; the bar's contents themselves stay server data. Preference
@@ -44,7 +48,9 @@ the base height, so fewer fit at once - the wheel scrolls):
 - the **name**,
 - the **cost** on the right - the ability's first declared resource cost.
 
-Hovering a row adds a highlight and an accent marker down its left edge. A
+Hovering a row adds a highlight and an accent marker down its left edge,
+and a row you have just clicked to assign **stays lit** with the same
+treatment after the pointer leaves - the click's visual confirmation. A
 cyan hairline underlines every row. Abilities the player has provably not
 unlocked wear the unavailable tint and cannot be slotted; an unknown answer
 neither hides nor blocks - the menu never guesses. When nothing matches, the
@@ -60,7 +66,9 @@ properly capitalised - *Unique*, not *type:unique*), declared stats as
 including mastery/progress values, which live here and only here - a
 toggle line with an Enable/Disable button when the ability toggles, and
 the ability's **full description**, wrapped; the wheel scrolls the
-description when it overflows the pane.
+description when it overflows the pane. A description stored as a
+translation key resolves through the provider's language files; a key
+with no translation shows no line at all rather than raw key text.
 
 The pane is **sticky**: it follows the hovered row and keeps the last
 ability when the pointer leaves the list; before the first hover it shows
@@ -92,12 +100,13 @@ All and the list stays unfiltered. Tab names resolve as described in
   window first, then every mod-registered bar players may assign to. Bars
   whose content belongs to a mod are never listed here, and an empty bar
   is never hidden.
-- **Prev/next bar buttons** directly below the chip, aligned to the slot
-  strip, drawn as style-coloured triangle glyphs (the vanilla font ships
+- **Prev/next bar buttons** rotated **vertical** beside the chip/clear
+  column (prev above next, still inside the strip's band), drawn as
+  style-coloured triangle glyphs (the vanilla font ships
   no arrow characters). They step through the same bar list with
   wrap-around and reset the target slot and scroll exactly like the chip.
   With a single bar they show dimmed and inert.
-- **Clear slot** pill at the right end of the line above the cells (the
+- **Clear slot** pill **below the bar chip** in the same column (the
   `Slot 04: <name>` readout is gone - the detail pane carries what the
   slot holds).
 - **Hint line** bottom-left: *Click a slot to assign - Esc to close*.
