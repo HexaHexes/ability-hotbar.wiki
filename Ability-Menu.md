@@ -135,11 +135,11 @@ All and the list stays unfiltered. Tab names resolve as described in
   rows**. **Every cell - empty or filled - draws the vanilla hotbar
   selector as an icon-sized box** (like the world hotbar): an **empty**
   one adds the **slot number centred inside the box**, a **filled** one
-  holds **only its icon - resized to fit the box** - with the **name and
-  mode beside it**, and a cell under a **dragged ability** shows the bare
+  holds a **smaller icon resized inside the box** with up to **three
+  text lines beside it - two wrapped name lines plus the ability's mode
+  as line three**, and a cell under a **dragged ability** shows the bare
   box as the drop target (content steps aside while dragging). The name
-  is truncated to what remains beside the box, and the ability's
-  **current mode** (when it declares modes) sits under it - filled from
+  wraps to what remains beside the box, and the mode - filled from
   the provider's live projection, so the cell reads exactly what an
   activation would use; a filled slot reads as its
   ability, never its index. The
