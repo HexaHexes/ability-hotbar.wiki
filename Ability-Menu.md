@@ -10,14 +10,9 @@ the server's answer, not the click.
 ## Header band
 
 - **Title** top-left, with a thin accent underline.
-- **Bar selector chip** top-right: shows the bar being edited (for example
-  *Hotbar 1*) and cycles to the next bar on click. The chip and the
-  prev/next buttons step through one list of bars: the built-in window
-  first, then every mod-registered bar players may assign to. Bars whose
-  content belongs to a mod are never listed here, and an empty bar is never
-  hidden.
-- **Used/total** readout next to the chip (for example `4/9`).
-- **Slot meter** under it: a small fill bar for how full the bar is.
+- **Slot meter** top-right: a small fill bar for how full the bar is. (The
+  used/total readout is gone, and the bar selector chip moved to the
+  bottom stack - see below.)
 - On the header's second line: the **tab strip** on the left and, when
   styles exist for the selected bar, the **style pill** on the right (see
   [Styles](Styles)).
@@ -41,8 +36,9 @@ keys are in [Config reference](Config-Reference).
 
 ## The list
 
-Full-width rows, one per ability (rows are drawn at double the base
-height, so fewer fit at once - the wheel scrolls):
+The list occupies the **left two thirds** of the screen; the rightmost
+third is the detail pane (below). Rows, one per ability (drawn at double
+the base height, so fewer fit at once - the wheel scrolls):
 
 - the ability **icon** at double size (suppressed when *Show icons* is off),
 - the **name**,
@@ -54,16 +50,23 @@ unlocked wear the unavailable tint and cannot be slotted; an unknown answer
 neither hides nor blocks - the menu never guesses. When nothing matches, the
 list says *No abilities match.*
 
-## Inline hover metadata
+## Detail pane
 
-Hovering a row opens a panel **directly under that row** (flipped above for
-the last row) - no detail pane, no sidebar. The panel draws **last**, above
-the list and its chrome, so nothing can paint over it. Lines appear in this
-order: category, tags and cost; declared stats as `label: value`; live
-presentation fields, some with their own meter - including mastery/progress
-values, which live here and only here (the rows carry no inline value
-strip); a toggle line with an Enable/Disable button when the ability
-toggles; then the first line of the description.
+The **rightmost third** of the screen belongs to one ability: its name
+with an accent underline, the **Activation** requirement, the tags and
+cost line (categories no longer appear in tooltips, and subcategories read
+properly capitalised - *Unique*, not *type:unique*), declared stats as
+`label: value`, live presentation fields with their own meters -
+including mastery/progress values, which live here and only here - a
+toggle line with an Enable/Disable button when the ability toggles, and
+the ability's **full description**, wrapped; the wheel scrolls the
+description when it overflows the pane.
+
+The pane is **sticky**: it follows the hovered row and keeps the last
+ability when the pointer leaves the list; before the first hover it shows
+what the selected slot holds (or a hint line). It draws **last**, above
+everything else, so nothing - not even the row names - can paint over it.
+An id whose provider is gone shows in the pane as its raw id in red.
 
 ## Tabs
 
@@ -77,24 +80,32 @@ All and the list stays unfiltered. Tab names resolve as described in
 
 ## Bottom stack
 
-- **Slot detail line** - `Slot 04: <name>` (or *(empty)*), with the
-  **Clear slot** pill at the right end.
 - **Slot cells** - one chamfered cell per slot (double height, with a
-  double-size icon before its number when the cell is wide enough and icons
-  are on), numbered `01` upwards; otherwise it stays a
-  number-only cell. Clicking a cell makes it the target slot; clicking a row
-  assigns or replaces that slot.
-- **Hint line** bottom-left: *Click a slot to assign · Esc to close*.
-- **Prev/next bar buttons** (`◀` `▶`) at the right end of the hint line,
-  drawn as style-coloured triangle glyphs. They step through the same bar
-  list with wrap-around and reset the target slot and scroll exactly like
-  the header chip. With a single bar they show dimmed and inert.
-- **Menu-style pill** immediately right of those buttons, visible once a
-  second menu style is registered - see [Styles](Styles).
+  double-size icon when the cell is wide enough and icons are on).
+  Numbers appear on **empty** slots only - a filled slot reads as its
+  ability, not its index. The **selected** cell reads darker than the
+  hover lift rather than brighter. Clicking a cell makes it the target
+  slot; clicking a row assigns or replaces that slot.
+- **Bar selector chip** beside the slot strip: shows the bar being edited
+  (for example *Hotbar 1*) and cycles to the next bar on click. The chip
+  and the buttons below it step through one list of bars: the built-in
+  window first, then every mod-registered bar players may assign to. Bars
+  whose content belongs to a mod are never listed here, and an empty bar
+  is never hidden.
+- **Prev/next bar buttons** directly below the chip, aligned to the slot
+  strip, drawn as style-coloured triangle glyphs (the vanilla font ships
+  no arrow characters). They step through the same bar list with
+  wrap-around and reset the target slot and scroll exactly like the chip.
+  With a single bar they show dimmed and inert.
+- **Clear slot** pill at the right end of the line above the cells (the
+  `Slot 04: <name>` readout is gone - the detail pane carries what the
+  slot holds).
+- **Hint line** bottom-left: *Click a slot to assign - Esc to close*.
+- **Menu-style pill** bottom-right, visible once a second menu style is
+  registered - see [Styles](Styles).
 
-An assigned id whose provider is gone shows in red with its raw id: kept and
-diagnosed, never hidden and never silently replaced.
-
+An assigned id whose provider is gone shows in red with its raw id in the
+detail pane: kept and diagnosed, never hidden and never silently replaced.
 ## Related pages
 
 - [Configuring the bar](Configuring-the-Bar) - display settings the menu and
