@@ -27,7 +27,10 @@ One collapsed row under the header:
   one tab per `type:` subcategory that actually has entries **for the
   currently selected tab** (for example *All / Common / Extra / Intrinsic /
   Resistances / Unique* under a skills tab). Clicking a tab filters the list
-  to that subcategory; clicking *All* clears it. A provider adopts `type:`-prefixed tags to subdivide its categories; a tab whose pool has no
+  to that subcategory; clicking *All* clears it. A provider may register an
+  **icon** for its subcategory chips exactly like the ability tabs' icons
+  (item stack preferred, sprite fallback, none = text-only) - skill-book
+  art rides the stack form. A provider adopts `type:`-prefixed tags to subdivide its categories; a tab whose pool has no
   subtypes draws no strip at all. A provider may also declare the strip's
   **order**: its listed tags draw first in that order, undeclared tags
   follow alphabetically, and a declared category the pool never has simply
@@ -51,7 +54,9 @@ the base height, so fewer fit at once - the wheel scrolls):
 - the **name** - with the toggle state (**Enabled** / **Disabled**) under it
   for abilities that can be toggled,
 - the **cost** on the right - the ability's first declared resource cost,
-  on the name line (the pills below own the bottom line),
+  **localised** (the provider's resource name, else the prettified id:
+  *50 Magicules*, never `50 tensura:magicule`), on the name line (the
+  pills below own the bottom line),
 - an **Enable / Disable** button at the row's **right end** for toggleable
   abilities (hover-highlighted like the other pills): pressing it toggles
   the ability without assigning it to a slot,
@@ -88,7 +93,7 @@ The **rightmost third** of the screen belongs to one ability: its name
 with an accent underline, then the info in **labelled subsections** -
 **Activation** (the declared type, plus the capitalised tags line -
 subcategories read properly, *Unique*, not *type:unique*), **Costs**
-(**every** declared cost, `amount resourceId` each), **Stats**
+(**every** declared cost as *amount + localised resource name*), **Stats**
 (declared stats as `label: value`), **Status** (live presentation
 fields with their own meters - including mastery/progress values, which
 live here and only here), **Modes** (**every** available mode of a
@@ -128,14 +133,15 @@ All and the list stays unfiltered. Tab names resolve as described in
   chip, clear pill and nav buttons reach the right edge. At most **nine
   per row** - a bar with more slots (up to 18) **splits into two aligned
   rows**. **Every cell - empty or filled - draws the vanilla hotbar
-  selector texture** as its slot mark: an **empty** one adds the
-  **slot number centred inside it**, and a cell under a **dragged
-  ability** shows the bare selector as the drop target (content steps
-  aside while dragging). Each filled cell
-  shows the **ability's icon and its name,
-  truncated to fit**, plus the ability's **current mode** when it declares
-  modes (filled from the provider's live projection, so the cell reads
-  exactly what an activation would use) - a filled slot reads as its
+  selector as an icon-sized box** (like the world hotbar): an **empty**
+  one adds the **slot number centred inside the box**, a **filled** one
+  holds **only its icon - resized to fit the box** - with the **name and
+  mode beside it**, and a cell under a **dragged ability** shows the bare
+  box as the drop target (content steps aside while dragging). The name
+  is truncated to what remains beside the box, and the ability's
+  **current mode** (when it declares modes) sits under it - filled from
+  the provider's live projection, so the cell reads exactly what an
+  activation would use; a filled slot reads as its
   ability, never its index. The
   **selected** cell reads
   darker than the hover lift rather than brighter. Clicking a cell makes

@@ -37,7 +37,6 @@ them.
 |---|---|---|
 | `display.showIcons` | `true` | Draws ability icons in assigned slots, with a placeholder when none resolves. The same switch governs the ability menu's row icons and slot-cell icons; without it those stay number-only. |
 | `display.showCooldowns` | `true` | Draws the cooldown progress overlay on slots. |
-| `display.showCosts` | `true` | Draws the resource-cost indicator on slots. |
 | `display.switchToast` | `true` | After switching bars, the new bar's name appears briefly above the bar. |
 
 ## Keys that interact with these settings

@@ -68,6 +68,9 @@ public static void register(ResourceLocation id, String displayNameKey,
 public static void registerCategoryTabs(List<CategoryTab> tabs)
 public static void subCategoryOrder(ResourceLocation tabId, List<String> orderedTags)
 public static List<String> subCategoryOrder(ResourceLocation tabId)
+public static void subCategoryIcon(String typeTag, ResourceLocation iconId, ItemStack icon)
+public static Optional<ChipIcon> subCategoryIcon(String typeTag)
+public static void removeSubCategoryIcon(String typeTag)
 
 // the live-content handler each mod registers for its own tabs
 interface TabContent { Collection<ResourceLocation> entries(@Nullable Player player); }
@@ -87,6 +90,8 @@ Call at setup: a null id, a blank display name key or a null membership throws, 
 **`registerCategoryTabs`** is the generalised family (tensura's Skills/Magic/Battlewill and iss' spells tabs abstracted): one `CategoryTab` per category carries the membership (`definition.category()` equality), optional sprite/stack icons, an optional `type:` strip order (recorded exactly like `subCategoryOrder`) and an optional content handler - any mod can register and expand the family. A tab id, name key or category missing throws.
 
 `subCategoryOrder(tabId, orderedTags)` declares the tab's subcategory-strip order next to its registration: listed `type:` tags draw first in the declared order, present-but-unlisted tags follow alphabetically, and a listed tag the pool never has is skipped (order slots may be reserved for categories expected later). Null id or list throws; one order per tab (last declaration wins); the declaration is dropped with the tab by `remove`. The ordered variant is `MenuQuery.subTypeTags(pool, declaredOrder)`.
+
+`subCategoryIcon(typeTag, iconId, stack)` gives a `type:` chip the tabs' identifier contract (owner: icons for the subcategory tabs): the stack draws when it renders in a GUI, the sprite is its fallback, neither resolves to a text-only chip - never a broken box (`ChipIcon` holds both forms; the stack is copied on registration). One icon per tag, the last declaration wins (mirroring the order rule); a blank tag or an icon with neither identifier throws; `removeSubCategoryIcon(typeTag)` drops it for tests and reloads. Resource costs read the same localisation pattern through `MenuLabels.resource(...)`: the provider's `ability_hotbar.resource.<ns>.<path>` key when translated, else the prettified path - the provider ships the plural/currency wording in its own lang.
 
 ## Query layer
 

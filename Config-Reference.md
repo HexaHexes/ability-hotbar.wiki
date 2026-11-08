@@ -25,7 +25,6 @@ edit.
 | `display.opacity` | `1.0` | Bar opacity, 0.0 (invisible) to 1.0 (fully opaque). |
 | `display.showIcons` | `true` | Draws ability icons in assigned slots (a placeholder appears when none resolves). Also governs the ability menu's row icons and slot-cell icons. |
 | `display.showCooldowns` | `true` | Draws the cooldown progress overlay on slots. |
-| `display.showCosts` | `true` | Draws the resource-cost indicator on slots. |
 | `display.switchToast` | `true` | Shows the newly active bar's name briefly above the bar after a switch. |
 | `display.slotsPerBar` | `9` | Preferred slots per bar, 1 to 18, clamped down to the server's `hotbar.maxSlots`. Bars longer than nine slots render as nine-slot segments wearing the full vanilla hotbar texture. |
 | `display.hotbarCount` | `3` | Built-in hotbars in the cycle set, 1 to 10, clamped down to the server's `hotbar.maxBars`. Mod-registered bars are always included after this window and are never clipped by it. |
