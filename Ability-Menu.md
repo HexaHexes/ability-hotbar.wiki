@@ -126,10 +126,11 @@ All and the list stays unfiltered. Tab names resolve as described in
   shares everything left of the chip cluster, so nine cells plus the bar
   chip, clear pill and nav buttons reach the right edge. At most **nine
   per row** - a bar with more slots (up to 18) **splits into two aligned
-  rows**. An **empty** cell draws the **vanilla hotbar selector texture**
-  as its drop mark with the **slot number centred inside it**; the
-  selector also overlays a **filled** cell while an ability is being
-  dragged onto it (the drop target reads as one thing). Each filled cell
+  rows**. **Every cell - empty or filled - draws the vanilla hotbar
+  selector texture** as its slot mark: an **empty** one adds the
+  **slot number centred inside it**, and a cell under a **dragged
+  ability** shows the bare selector as the drop target (content steps
+  aside while dragging). Each filled cell
   shows the **ability's icon and its name,
   truncated to fit**, plus the ability's **current mode** when it declares
   modes (filled from the provider's live projection, so the cell reads
