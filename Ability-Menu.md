@@ -45,8 +45,13 @@ third is the detail pane (below). Rows, one per ability (drawn at double
 the base height, so fewer fit at once - the wheel scrolls):
 
 - the ability **icon** at double size (suppressed when *Show icons* is off),
-- the **name**,
-- the **cost** on the right - the ability's first declared resource cost.
+- the **name** - with the toggle state (**Enabled** / **Disabled**) under it
+  for abilities that can be toggled,
+- the **cost** on the right - the ability's first declared resource cost,
+  shifted left of the button on toggleable rows,
+- an **Enable / Disable** button at the row's **right end** for toggleable
+  abilities (hover-highlighted like the other pills): pressing it toggles
+  the ability without assigning it to a slot.
 
 Hovering a row adds a highlight and an accent marker down its left edge,
 and a row you have just clicked to assign **stays lit** with the same
@@ -63,12 +68,13 @@ with an accent underline, the **Activation** requirement, the tags and
 cost line (categories no longer appear in tooltips, and subcategories read
 properly capitalised - *Unique*, not *type:unique*), declared stats as
 `label: value`, live presentation fields with their own meters -
-including mastery/progress values, which live here and only here - a
-toggle line with an Enable/Disable button when the ability toggles, and
+including mastery/progress values, which live here and only here - and
 the ability's **full description**, wrapped; the wheel scrolls the
 description when it overflows the pane. A description stored as a
 translation key resolves through the provider's language files; a key
-with no translation shows no line at all rather than raw key text.
+with no translation shows no line at all rather than raw key text. (The
+toggle state and its Enable/Disable button live in the list row, not the
+pane - see above.)
 
 The pane is **sticky**: it follows the hovered row and keeps the last
 ability when the pointer leaves the list; before the first hover it shows
@@ -88,12 +94,15 @@ All and the list stays unfiltered. Tab names resolve as described in
 
 ## Bottom stack
 
-- **Slot cells** - one chamfered cell per slot (double height, with a
-  double-size icon when the cell is wide enough and icons are on).
-  Numbers appear on **empty** slots only - a filled slot reads as its
-  ability, not its index. The **selected** cell reads darker than the
-  hover lift rather than brighter. Clicking a cell makes it the target
-  slot; clicking a row assigns or replaces that slot.
+- **Slot cells** - chamfered cells **stretched across the width**: the row
+  shares everything left of the chip cluster, so nine cells plus the bar
+  chip, clear pill and nav buttons reach the right edge. At most **nine
+  per row** - a bar with more slots (up to 18) **splits into two aligned
+  rows**. Each filled cell shows the **ability's icon and its name,
+  truncated to fit**; numbers appear on **empty** slots only - a filled
+  slot reads as its ability, not its index. The **selected** cell reads
+  darker than the hover lift rather than brighter. Clicking a cell makes
+  it the target slot; clicking a row assigns or replaces that slot.
 - **Bar selector chip** beside the slot strip: shows the bar being edited
   (for example *Hotbar 1*) and cycles to the next bar on click. The chip
   and the buttons below it step through one list of bars: the built-in
