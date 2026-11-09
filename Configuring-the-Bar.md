@@ -12,6 +12,78 @@ built-in hotbars in the cycle. A pack owner sets those ceilings per world in
 `<world>/serverconfig/`, and a player's preference can only go down to meet
 them.
 
+## The two config files
+
+The client settings live in `config/ability_hotbar-client.toml`, the server
+ceilings in `config/ability_hotbar-server.toml` (overridable per world in
+`<world>/serverconfig/`). Both open in NeoForge's own configuration screen.
+
+The server file is short; with the shipped defaults the mod generates:
+
+```toml
+[hotbar]
+	#Maximum slots per hotbar bar (server ceiling - clients cannot exceed this)
+	# Default: 10
+	# Range: 1 ~ 18
+	maxSlots = 10
+	#Maximum built-in hotbars in the cycle set (server ceiling; mod-registered bars always ride along and are never clipped)
+	# Default: 10
+	# Range: 1 ~ 10
+	maxBars = 10
+```
+
+The client file carries the display group, plus the menu's remembered
+`menu.*` preferences in their own group (an example is on
+[Ability menu](Ability-Menu)). The display group's generated shape, with
+the shipped defaults:
+
+```toml
+[display]
+	#Bar anchor: aboveHotbar, aboveXp, aboveStatus, leftEdge or rightEdge (valid with either orientation)
+	#Allowed Values: ABOVE_HOTBAR, ABOVE_XP, ABOVE_STATUS, LEFT_EDGE, RIGHT_EDGE
+	anchor = "ABOVE_HOTBAR"
+	#Bar orientation: true = horizontal, false = vertical
+	horizontal = true
+	#Preferred slots per hotbar bar (clamped to the server's maxSlots)
+	# Default: 9
+	# Range: 1 ~ 18
+	slotsPerBar = 9
+	#Built-in hotbars in the cycle set (clamped to the server's maxBars; mod-registered bars are always included)
+	# Default: 3
+	# Range: 1 ~ 10
+	hotbarCount = 3
+	#Mouse-wheel bar cycling skips bars with no assigned abilities (direct selection always lands where pressed)
+	skipEmptyBars = true
+	#Show the bar's name briefly after switching hotbars
+	switchToast = true
+	#Bar opacity (0.0 to 1.0)
+	# Default: 1.0
+	# Range: 0.0 ~ 1.0
+	opacity = 1.0
+	#Show cooldown progress on slots
+	showCooldowns = true
+	#Horizontal offset (pixels) from the bar's anchor
+	# Default: 0
+	# Range: -500 ~ 500
+	offsetX = 0
+	#Vertical offset (pixels) from the bar's anchor
+	# Default: 0
+	# Range: -500 ~ 500
+	offsetY = 0
+	#Bar render scale (0.5 to 2.0)
+	# Default: 1.0
+	# Range: 0.5 ~ 2.0
+	scale = 1.0
+	#Draw ability icons in assigned slots
+	showIcons = true
+	#aboveStatus height: DYNAMIC tracks the player's hearts, armor and oxygen; FIXED uses the vanilla baseline (only read when display.anchor = aboveStatus)
+	#Allowed Values: FIXED, DYNAMIC
+	statusAnchorMode = "DYNAMIC"
+```
+
+The file reflects the generated defaults; the comments are the ones the
+configuration screen shows.
+
 ## Where the bar sits
 
 | Setting | Default | Effect |
@@ -51,6 +123,43 @@ them.
 
 All of them are rebindable in vanilla's Controls screen under **Ability
 Hotbar**, and none of them steal plain wheel, number-key or chat input.
+That last rule is deliberate: a modifier-gated control must never intercept
+the plain wheel or the vanilla hotbar keys, so a player who never installs
+a second keybind notices nothing.
+
+## Worked examples
+
+A vertical bar down the left edge, scaled down a little, that skips nothing:
+
+```toml
+[display]
+	anchor = "leftEdge"
+	horizontal = false
+	scale = 0.75
+	opacity = 0.9
+	slotsPerBar = 6
+	hotbarCount = 2
+	skipEmptyBars = false
+```
+
+Every anchor value works with either orientation, so `leftEdge` plus
+`horizontal = false` is a complete placement - no pixel math needed. The
+same block with `anchor = "rightEdge"` mirrors it to the other side.
+
+A server ceiling for a pack that wants shorter bars and a two-bar built-in
+cycle, in `<world>/serverconfig/ability_hotbar-server.toml`:
+
+```toml
+[hotbar]
+	maxSlots = 6
+	maxBars = 2
+```
+
+A client that had `slotsPerBar = 9` clamps down to 6 on the next sync;
+`hotbarCount = 3` clamps to 2. Direct selection (Alt+number) and
+mod-registered bars are unaffected: registered bars ride after the window
+and are never clipped by `maxBars`, and lowering a ceiling never truncates
+a player's stored bars.
 
 ## Related pages
 
@@ -59,3 +168,5 @@ Hotbar**, and none of them steal plain wheel, number-key or chat input.
   ceilings.
 - [Ability menu](Ability-Menu) - the menu these preferences feed.
 - [Styles](Styles) - the two style choices the menu remembers.
+- [API surface](Api-Surface) - how an addon reads the cycle window and the
+  ceilings through the registration APIs.

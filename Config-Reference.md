@@ -14,6 +14,8 @@ edit.
 
 ## `display.*` - client display
 
+File: `config/ability_hotbar-client.toml`, group `[display]`.
+
 | Key | Default | Effect |
 |---|---|---|
 | `display.anchor` | `aboveHotbar` | Named screen position: `aboveHotbar`, `aboveXp`, `aboveStatus`, `leftEdge` or `rightEdge`. Every value is a complete 2D placement rule, so it works with either orientation. |
@@ -32,19 +34,26 @@ edit.
 
 ## `menu.*` - client menu preferences
 
-Search and filter state only; bar contents stay server data. A corrupt value
-never blanks the menu - filters that name nothing drop to "no filter".
+File: `config/ability_hotbar-client.toml`, group `[menu]`. Written by the
+ability menu itself when it closes.
+
+Search and filter state only; bar contents stay server data. The menu
+remembers the selected tab and the subcategory tab, nothing else. A corrupt
+value never blanks the menu - filters that name nothing drop to "no filter".
 
 | Key | Default | Effect |
 |---|---|---|
+| `menu.lastTab` | `` (empty) | The menu tab last selected; empty = the All tab. An unknown or removed tab id falls back to All. |
 | `menu.descriptionScrollLines` | `16` (1–64) | Description pane lines scrolled per wheel notch. |
 | `menu.dragToAssign` | `true` | Allows pressing and dragging a row's icon onto a slot cell to assign it; off = the press assigns the selected slot directly. |
-| `menu.lastSubCategory` | `` (empty) | The subcategory tab the ability menu had selected when it was last closed; empty = *All*. Saved as the owning pair `tabId;filter` - it restores only with its own tab (each tab keeps its own filter while the menu is open). |
-| `menu.lastTab` | `` (empty) | The menu tab last selected; empty = the All tab. An unknown or removed tab id falls back to All. |
+| `menu.lastSubCategory` | `` (empty) | The subcategory tab the ability menu had selected when it was last closed; empty = *All*. Saved as the owning pair `tabId;filter` - it restores only with its own tab (each tab keeps its own filter while the menu is open). A saved value with no entries under the remembered tab drops back to no filter when the menu opens. |
 | `menu.style` | `` (empty) | The ability menu's visual style id; empty = the shipped built-in. A stale or malformed id falls back to the built-in, never a crash. |
 | `menu.barStyles` | `` (empty) | Per-bar hotbar texture styles as `barId=styleId;` pairs; empty = the vanilla default for every bar. A stale or malformed entry falls back to that bar's own textures. |
 
 ## `hotbar.*` - server ceilings
+
+File: `config/ability_hotbar-server.toml`, group `[hotbar]`; per-world
+override in `<world>/serverconfig/ability_hotbar-server.toml`.
 
 | Key | Default | Effect |
 |---|---|---|
@@ -57,6 +66,24 @@ Effective slots = `min(display.slotsPerBar, hotbar.maxSlots)`; effective
 built-in cycle window = `min(display.hotbarCount, hotbar.maxBars)`; registered
 bars sit after the window unclipped either way.
 
+Example - a pack sets `hotbar.maxSlots = 6` and `hotbar.maxBars = 2` in its
+world's serverconfig, while a player has `slotsPerBar = 9`, `hotbarCount =
+3` and four mod-registered bars installed. The effective values: 6 slots
+per bar, 2 built-in bars in the Alt+wheel window, then the four registered
+bars in registration order - the ceiling never touches them. Alt+wheel
+walks all six bars; Alt+1 and Alt+2 reach the built-ins.
+
+Example - the `menu.barStyles` encoding, one entry per styled bar:
+
+```
+ability_hotbar:bar_0=mymod:ember;mymod:extra=mymod:ember
+```
+
+Two pairs, separated by `;`; each pair is `barId=styleId`. A pair whose
+style id names nothing registered is skipped for that bar and the other
+entries still apply. The encoding is unambiguous because a
+resource-location path can never contain `;` or `=`.
+
 ## Related pages
 
 - [Configuring the bar](Configuring-the-Bar) - the display options written
@@ -65,3 +92,5 @@ bars sit after the window unclipped either way.
 - [Styles](Styles) - what `menu.style` and `menu.barStyles` cycle through.
 - [Developer guide](Developer-Guide) - how the ceilings and the cycle set are
   queried by addons.
+- [API surface](Api-Surface) - the registries behind `menu.style`,
+  `menu.barStyles` and the cycle window.

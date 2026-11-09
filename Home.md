@@ -26,6 +26,7 @@ contracts may move under the breaking policy.
 | [Styles](Styles) | both | Menu styles and bar texture styles, player half then developer half |
 | [Content bars](Content-Bars) | developer | Content-bar registration, cell and chrome expectations, sprite recipe |
 | [Developer guide](Developer-Guide) | developer | Assignable vs content bars, scopes, the query layer, integration seams |
+| [API surface](Api-Surface) | developer | Every public seam's verbatim signatures and per-parameter contracts |
 | [Config reference](Config-Reference) | both | Every option from both config files as a table |
 
 ## Repo docs
@@ -44,5 +45,6 @@ restating it:
 The menu opens on the **grave accent** key (left of 1, rebindable in vanilla's
 Controls screen under **Ability Hotbar**). Every change it makes is
 server-validated: the screen asks, the server answers, and the screen repaints
-from that answer. Start at [Ability menu](Ability-Menu) for in-game use, or at
-[Developer guide](Developer-Guide) for an addon.
+from that answer. Start at [Ability menu](Ability-Menu) for in-game use, at
+[Developer guide](Developer-Guide) for an addon's features, or at
+[API surface](Api-Surface) for the exact signatures.
