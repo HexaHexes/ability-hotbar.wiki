@@ -173,18 +173,22 @@ pixels the tab renders text-only rather than a missing-texture box.
   chip, clear pill and nav buttons reach the right edge. At most **nine
   per row** - a bar with more slots (up to 18) **splits into two aligned
   rows**. **Every cell - empty or filled - draws the vanilla hotbar
-  selector as an icon-sized box** (like the world hotbar): an **empty**
-  one adds the **slot number centred inside the box**, a **filled** one
-  holds a **smaller icon resized inside the box** with up to **three
-  text lines beside it - two wrapped name lines plus the ability's mode
-  as line three**, and a cell under a **dragged ability** shows the bare
+  selector as an icon-sized box** (like the world hotbar), and on a
+  **filled** cell the **selector draws over the icon** - as the ISS
+  hotbar already did - with the icon **filling the selector's own
+  window** so it sits level and full-size inside the frame: an
+  **empty** one adds the **slot number centred inside the box**, a
+  **filled** one shows up to **three text lines beside the box - two
+  wrapped name lines, plus the ability's mode as line three only when
+  the ability declares multiple modes** (a single-mode ability keeps
+  its two lines), and a cell under a **dragged ability** shows the bare
   box as the drop target (content steps aside while dragging). The name
-  wraps to what remains beside the box, and the mode - filled from the
-  provider's live projection, so the cell reads exactly what an
-  activation would use; a filled slot reads as its ability, never its
-  index. The **selected** cell reads darker than the hover lift rather
-  than brighter. Clicking a cell makes it the target slot; clicking or
-  dragging a row assigns or replaces slots.
+  wraps to what remains beside the box; the mode line reads **that
+  slot's own stored setting** - each slot keeps its mode, so two slots
+  holding one ability can differ - and a filled slot reads as its
+  ability, never its index. The **selected** cell reads darker than the
+  hover lift rather than brighter. Clicking a cell makes it the target
+  slot; clicking or dragging a row assigns or replaces slots.
 - **Bar selector chip** beside the slot strip, right of its end and
   clamped inside the frame: shows the bar being edited (for example
   *Hotbar 1*) and cycles to the next bar on click. The chip and the
