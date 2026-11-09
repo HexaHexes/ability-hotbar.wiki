@@ -28,6 +28,8 @@ File: `config/ability_hotbar-client.toml`, group `[display]`.
 | `display.showIcons` | `true` | Draws ability icons in assigned slots (a placeholder appears when none resolves). Also governs the ability menu's row icons and slot-cell icons. |
 | `display.showCooldowns` | `true` | Draws the cooldown progress overlay on slots. |
 | `display.switchToast` | `true` | Shows the newly active bar's name briefly above the bar after a switch. |
+| `display.switchToastDurationMs` | `2500` (0–10000) | How long the switch toast stays on screen, in milliseconds; `0` keeps it from ever showing. |
+| `display.switchToastOffsetY` | `12` (0–48) | Pixels above the bar the switch toast sits. |
 | `display.slotsPerBar` | `9` | Preferred slots per bar, 1 to 18, clamped down to the server's `hotbar.maxSlots`. Bars longer than nine slots render as nine-slot segments wearing the full vanilla hotbar texture. |
 | `display.hotbarCount` | `3` | Built-in hotbars in the cycle set, 1 to 10, clamped down to the server's `hotbar.maxBars`. Mod-registered bars are always included after this window and are never clipped by it. |
 | `display.skipEmptyBars` | `true` | Alt+wheel cycling skips bars where every slot is unassigned (inert ids count as assigned). Direct selection (Alt+digit) never skips, and when every bar is empty the wheel still steps normally. |
@@ -49,6 +51,15 @@ value never blanks the menu - filters that name nothing drop to "no filter".
 | `menu.lastSubCategory` | `` (empty) | The subcategory tab the ability menu had selected when it was last closed; empty = *All*. Saved as the owning pair `tabId;filter` - it restores only with its own tab (each tab keeps its own filter while the menu is open). A saved value with no entries under the remembered tab drops back to no filter when the menu opens. |
 | `menu.style` | `` (empty) | The ability menu's visual style id; empty = the shipped built-in. A stale or malformed id falls back to the built-in, never a crash. |
 | `menu.barStyles` | `` (empty) | Per-bar hotbar texture styles as `barId=styleId;` pairs; empty = the vanilla default for every bar. A stale or malformed entry falls back to that bar's own textures. |
+| `menu.listScrollRows` | `1` (1–8) | Ability list rows scrolled per wheel notch. |
+| `menu.pauseGame` | `false` | Whether opening the ability menu pauses the game in singleplayer. |
+| `menu.detailPaneWidthPercent` | `33` (25–60) | Detail pane width as a percent of the screen; the list takes the rest. |
+| `menu.selectionAlpha` | `88` (0–255) | Alpha of the selected row and slot-cell highlight (the darker shade, per the menu's brief). |
+| `menu.hoverAlpha` | `55` (0–255) | Alpha of the hovered row and slot-cell highlight. |
+| `menu.dragThresholdPx` | `6` (1–32) | Pixels a row must move before a press becomes a drag onto a slot cell. |
+| `menu.detailDragPixelsPerLine` | `4` (1–20) | Pixels of press-dragging inside the detail pane per line scrolled. |
+| `menu.rowHeight` | `36` (24–64) | Height of each ability list row in pixels; the row's own layout (name, state line, buttons) derives from it. |
+| `menu.slotCellHeight` | `32` (30–48) | Height of the bottom slot cells in pixels. The floor is 30 because the three-line cell (two name lines plus the mode line) needs it; the selector box and the strip derive from it. |
 
 ## `hotbar.*` - server ceilings
 
@@ -59,6 +70,7 @@ override in `<world>/serverconfig/ability_hotbar-server.toml`.
 |---|---|---|
 | `hotbar.maxSlots` | `10` | Highest slot count any bar may have (range 1 to 18). The client's `display.slotsPerBar` is clamped to this; clients cannot exceed it. |
 | `hotbar.maxBars` | `10` | Highest number of **built-in** hotbars in the cycle set (range 1 to 10). Mod-registered bars always ride along and are never clipped, so this ceiling gates the window only. Lowering it never truncates stored bars. |
+| `hotbar.maxPresetNameLength` | `32` (8–64) | Highest number of characters in a saved loadout preset's name; longer names are refused at the payload boundary, on both sides (clients read the synced value). |
 
 ## Precedence
 
