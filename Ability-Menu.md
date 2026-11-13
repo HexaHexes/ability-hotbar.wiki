@@ -67,10 +67,13 @@ double the base height, 36px, so fewer fit at once - the wheel scrolls):
   *Show icons* is off),
 - the **name** - with the toggle state (**Enabled** / **Disabled**) under
   it for abilities that can be toggled,
-- the **cost** on the right - the ability's first declared resource cost,
-  **localised** (the provider's resource name, else the prettified id:
-  *50 Magicules*, never `50 tensura:magicule`), on the name line (the
-  pills below own the bottom line),
+- the **costs** on the right - every declared resource cost that is not
+  zero, **localised** (the provider's resource name, else the prettified
+  id: *50 Magicules*, never `50 tensura:magicule`) and comma-joined in
+  declaration order: a right-aligned `Cost:` label on the name line, its
+  value right-aligned on the bottom line at the pills' edge (a meter
+  sharing that line stops 6px before the value; an all-zero or empty
+  declaration draws no cost line at all),
 - an **Enable / Disable** button at the row's **right end** for toggleable
   abilities (hover-highlighted like the other pills): pressing it toggles
   the ability without assigning it to a slot,
@@ -122,8 +125,7 @@ below it cannot show.
 The **rightmost third** of the screen belongs to one ability: its name
 with an accent underline, then the info in **labelled subsections** -
 **Activation** (the declared type, plus the capitalised tags line -
-subcategories read properly, *Unique*, not *type:unique*), **Costs**
-(**every** declared cost as *amount + localised resource name*), **Stats**
+subcategories read properly, *Unique*, not *type:unique*), **Stats**
 (declared stats as `label: value`), **Status** (live presentation fields
 with their own meters - including mastery/progress values, which live
 here and only here), **Modes** (**every** available mode of a multi-mode
@@ -252,7 +254,6 @@ most often overrides:
 "ability_hotbar.menu.subcategory_any": "All",
 "ability_hotbar.menu.activation_fmt": "Activation: %s",
 "ability_hotbar.menu.section.activation": "Activation",
-"ability_hotbar.menu.section.costs": "Costs",
 "ability_hotbar.menu.section.stats": "Stats",
 "ability_hotbar.menu.section.status": "Status",
 "ability_hotbar.menu.section.modes": "Modes",
